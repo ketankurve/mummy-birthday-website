@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Mummyyy</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Custom Cursor -->
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+
+    <!-- Music Control -->
+    <button id="music-toggle" class="glass-btn">
+        <span class="icon">🔇</span> संगीत
+    </button>
+    <!-- Add your background music here -->
+    <audio id="bg-music" loop>
+        <source src="assets/music/background.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Background Particles Canvas -->
+    <canvas id="particles"></canvas>
+
+    <!-- Main Container -->
+    <main>
+        <!-- 1. Hero Section -->
+        <section id="hero" class="fullscreen">
+            <div class="hero-content glass-card">
+                <h1 class="title">Happy Birthday Mummyyy <span class="heart">❤️</span></h1>
+                <p class="subtitle">प्रेमाने बनवलेले एक छोटेसे सरप्राईज...</p>
+                <button id="start-btn" class="primary-btn">सुरू करण्यासाठी टॅप कर 🎁</button>
+            </div>
+        </section>
+
+        <!-- 2. Love Letter Section -->
+        <section id="letter" class="fullscreen centered">
+            <div class="glass-card letter-card">
+                <h2 class="script-font gold-text">Dear Mummy,</h2>
+                <div class="letter-content">
+                    <p id="typewriter-text"></p>
+                    <!-- Fallback text inside JS, easy to edit there or keep it in a hidden div -->
+                    <div id="letter-source" style="display:none;">
+                        तू माझ्या जीवनातील प्रकाश आहेस, आपल्या कुटुंबाचा आधार आहेस, आणि मला माहित असलेली सर्वात सुंदर व्यक्ती आहेस. तुझ्या अमर्याद प्रेमासाठी धन्यवाद. तू माझ्या आयुष्यात आहेस, हीच माझ्यासाठी सर्वात मोठी भेट आहे. आजचा दिवस फक्त तुझा आहे. शब्दांत सांगता येणार नाही एवढे माझे तुझ्यावर प्रेम आहे. ❤️
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Photo Memories -->
+        <section id="gallery" class="padded-section">
+            <h2 class="section-title">आपल्या सुंदर आठवणी</h2>
+            <div class="gallery-container">
+                <!-- Replace src with your actual images in assets/images/ -->
+                <div class="gallery-item glass-card"><img src="assets\images\1.jpeg" alt="Memory 1"></div>
+                <div class="gallery-item glass-card"><img src="assets\images\2.jpeg" alt="Memory 2"></div>
+                <div class="gallery-item glass-card"><img src="assets\images\3.jpeg" alt="Memory 3"></div>
+                <div class="gallery-item glass-card"><img src="assets\images\4.jpeg" alt="Memory 4"></div>
+                <div class="gallery-item glass-card"><img src="assets\images\5.jpeg" alt="Memory 4"></div>
+                <div class="gallery-item glass-card"><img src="assets\images\6.jpeg" alt="Memory 4"></div>
+                <div class="gallery-item glass-card"><img src="assets\images\7.jpeg" alt="Memory 4"></div>
+            </div>
+            <p class="hint">स्वाइप करा किंवा स्क्रोल करा &rarr;</p>
+        </section>
+
+        <!-- 4. Memory Timeline -->
+        <section id="timeline" class="padded-section">
+            <h2 class="section-title">आपले क्षण</h2>
+            <div class="timeline-container">
+                <div class="timeline-line"></div>
+                    <div class="timeline-item left">
+                        <div class="timeline-content glass-card">
+                            <h3>सुरुवातीपासून साथ</h3>
+                            <p>लहानपणापासून आजपर्यंत तू नेहमी माझ्यासोबत उभी राहिलीस.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item right">
+                        <div class="timeline-content glass-card">
+                            <h3>नेहमीचा आधार</h3>
+                            <p>काहीही झालं तरी तुझ्यावर विश्वास ठेवता येतो, हेच खूप आहे.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item left">
+                        <div class="timeline-content glass-card">
+                            <h3>छोटे पण खास क्षण</h3>
+                            <p>आपण एकत्र घालवलेले साधे क्षणच मला सगळ्यात जास्त आवडतात.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item right">
+                        <div class="timeline-content glass-card">
+                            <h3>घराची ओळख</h3>
+                            <p>तू असतेस म्हणूनच घराला खरं घरपण मिळतं.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item left">
+                        <div class="timeline-content glass-card">
+                            <h3>माझ्यावरचा विश्वास</h3>
+                            <p>तू माझ्यावर ठेवलेला विश्वास मला नेहमी पुढे जाण्याची ताकद देतो.</p>
+                        </div>
+                    </div>
+
+            </div>
+        </section>
+
+        <!-- 5. Reasons I Love You -->
+        <section id="reasons" class="padded-section">
+            <h2 class="section-title">मला तू खास का वाटतेस</h2>
+            <div class="reasons-grid">
+                <div class="reason-card glass-card"><h3>1</h3><p>मी काही बोललो नाही तरी तुला माझं कळतं.</p></div>
+                <div class="reason-card glass-card"><h3>2</h3><p>तू नेहमी माझी काळजी घेतेस, अगदी छोट्या गोष्टीतही.</p></div>
+                <div class="reason-card glass-card"><h3>3</h3><p>तुझ्यासोबत बसून साध्या गप्पा मारणंही छान वाटतं.</p></div>
+                <div class="reason-card glass-card"><h3>4</h3><p>मी काही चूक केली तरी तू समजून घेतेस.</p></div>
+                <div class="reason-card glass-card"><h3>5</h3><p>तू असतेस म्हणूनच सगळं व्यवस्थित वाटतं.</p></div>
+                <div class="reason-card glass-card"><h3>6</h3><p>तुझा विश्वास मला नेहमी पुढे जाण्याची हिंमत देतो.</p></div>
+                <div class="reason-card glass-card"><h3>7</h3><p>घरातलं सगळं तू इतकं सहज सांभाळतेस.</p></div>
+                <div class="reason-card glass-card"><h3>8</h3><p>आणि सगळ्यात महत्त्वाचं — तू माझी Mummy आहेस.</p></div>
+            </div>
+        </section>
+
+        <!-- 5.5 Digital Coupon Book -->
+        <!-- <section id="coupons" class="padded-section">
+            <h2 class="section-title">तुझ्यासाठी खास कुपन्स 🎟️</h2>
+            <div class="coupon-grid">
+                <div class="coupon-card glass-card" onclick="redeemCoupon(this)">
+                    <h3>१ मोफत मिठी 🤗</h3>
+                    <p>कधीही वापरता येईल!</p>
+                    <div class="status">टॅप करा</div>
+                </div>
+                <div class="coupon-card glass-card" onclick="redeemCoupon(this)">
+                    <h3>१ आठवडा भांडी घासणार 🍽️</h3>
+                    <p>तुला पूर्ण आराम!</p>
+                    <div class="status">टॅप करा</div>
+                </div>
+                <div class="coupon-card glass-card" onclick="redeemCoupon(this)">
+                    <h3>पायांची मालिश 💆‍♀️</h3>
+                    <p>थकवा दूर करण्यासाठी.</p>
+                    <div class="status">टॅप करा</div>
+                </div>
+                <div class="coupon-card glass-card" onclick="redeemCoupon(this)">
+                    <h3>तुझ्या आवडीचे जेवण 🍲</h3>
+                    <p>मी बनवेन किंवा बाहेरून आणू!</p>
+                    <div class="status">टॅप करा</div>
+                </div>
+            </div>
+        </section> -->
+
+        <!-- 5.6 Virtual Cake -->
+        <section id="cake-section" class="fullscreen centered">
+            <h2 class="section-title">आता केक कापूया! 🎂</h2>
+            <p class="subtitle" style="margin-bottom: 2rem;">मेणबत्त्या विझवण्यासाठी त्यांच्यावर टॅप करा</p>
+            <div class="cake-container">
+                <div class="cake" id="the-cake" onclick="sliceCake()">
+                    <div class="cake-half cake-left">
+                        <div class="layer layer-bottom"></div>
+                        <div class="layer layer-middle"></div>
+                        <div class="layer layer-top"></div>
+                        <div class="icing"></div>
+                        <div class="drip drip1"></div>
+                        <div class="drip drip2"></div>
+                        <div class="drip drip3"></div>
+                    </div>
+                    <div class="cake-half cake-right">
+                        <div class="layer layer-bottom"></div>
+                        <div class="layer layer-middle"></div>
+                        <div class="layer layer-top"></div>
+                        <div class="icing"></div>
+                        <div class="drip drip1"></div>
+                        <div class="drip drip2"></div>
+                        <div class="drip drip3"></div>
+                    </div>
+                    <div class="candles">
+                        <div class="candle" onclick="blowCandle(this, event)">
+                            <div class="flame"></div>
+                        </div>
+                        <div class="candle" onclick="blowCandle(this, event)">
+                            <div class="flame"></div>
+                        </div>
+                        <div class="candle" onclick="blowCandle(this, event)">
+                            <div class="flame"></div>
+                        </div>
+                    </div>
+                    <div class="cake-pieces" id="cake-pieces">
+                        <div class="cake-piece">🍰</div>
+                        <div class="cake-piece">🍰</div>
+                        <div class="cake-piece">🍰</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5.7 Special Song -->
+        <section id="special-song" class="padded-section centered">
+            <h2 class="section-title">तुझ्यासाठी एक गाणं🎤</h2>
+            <div class="glass-card audio-card" style="max-width: 500px; margin: 0 auto; padding: 2rem; position: relative; overflow: hidden;">
+                <div class="music-notes">
+                    <span class="note">🎵</span>
+                    <span class="note">🎶</span>
+                    <span class="note">🎵</span>
+                    <span class="note">🎶</span>
+                </div>
+                <div class="equalizer" id="equalizer">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+                <p style="margin-bottom: 1.5rem; font-size: 1.1rem; position: relative; z-index: 1; font-style: italic; line-height: 1.8;">
+                    पगली है दुनिया, रब को मनाने<br>
+                    मंदिर-मज़ारों तक जाती है<br>
+                    घर में ही मेरे होता है तीरथ<br>
+                    मुझको नज़र जब माँ आती है<br>
+                    मुझको नज़र जब माँ आती है<br><br>
+                    जनम-जनम तू मेरी अरदास, माँ<br>
+                    जनम-जनम तू मेरा एहसास, माँ<br>
+                    सच का पता दिल में ही है, पर मुझ को ये पता<br><br>
+                    मेरे दिल में रहती भोली-भाली मेरी माँ<br>
+                    मेरे दिल में रहती भोली-भाली मेरी माँ
+                </p>
+                <!-- Replace 'my-song.mp3' with your actual audio file name in the assets/music folder -->
+                <audio id="my-audio-file" controls style="width: 100%; border-radius: 30px; outline: none; position: relative; z-index: 1;">
+                    <source src="assets/music/my-song.mp3" type="audio/mpeg">
+                    तुमचा ब्राउझर ऑडिओ प्लेअरला सपोर्ट करत नाही.
+                </audio>
+            </div>
+        </section>
+
+        <!-- 6. Interactive Surprise -->
+        <section id="surprise" class="fullscreen centered">
+            <div class="surprise-container">
+                <button id="surprise-btn" class="primary-btn pulse">एक शेवटचे सरप्राईज 💖</button>
+                <div id="final-message" class="hidden">
+                    <h1 class="huge-title gold-text">Love you Mummy💖</h1>
+                    <p>Happy Happy Birthday to you!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Final Section / Footer -->
+        <!-- <footer>
+            <div class="glass-card footer-card">
+                <p>तुझ्या मुलाकडून ❤️ प्रेमाने बनवलेले</p>
+            </div>
+        </footer> -->
+    </main>
+
+    <!-- GSAP & Plugins -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>
